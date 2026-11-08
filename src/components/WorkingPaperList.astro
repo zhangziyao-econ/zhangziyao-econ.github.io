@@ -22,16 +22,19 @@ const labels =
         empty: "No public working papers at the moment. Drafts and submissions will be updated here."
       };
 
-const sorted = items
-  .filter((item) => item.data.lang === uiLang)
-  .sort((a, b) => {
-    const aOrder = typeof a.data.order === "number" ? a.data.order : 9999;
-    const bOrder = typeof b.data.order === "number" ? b.data.order : 9999;
-    if (aOrder !== bOrder) return aOrder - bOrder;
-    return b.data.year - a.data.year;
-  });
+const sortByOrderAndYear = (a: CollectionEntry<"workingPapers">, b: CollectionEntry<"workingPapers">) => {
+  const aOrder = typeof a.data.order === "number" ? a.data.order : 9999;
+  const bOrder = typeof b.data.order === "number" ? b.data.order : 9999;
+  if (aOrder !== bOrder) return aOrder - bOrder;
+  return b.data.year - a.data.year;
+};
 
-const formatAuthors = (authors: string[]) => (uiLang === "zh" ? authors.join("、") : authors.join(", "));
+const zhItems = items.filter((item) => item.data.lang === "zh").sort(sortByOrderAndYear);
+const enItems = items.filter((item) => item.data.lang === "en").sort(sortByOrderAndYear);
+const sorted = uiLang === "zh" ? [...zhItems, ...enItems] : enItems;
+
+const formatAuthors = (authors: string[], lang: SiteLang) =>
+  lang === "zh" ? authors.join("、") : authors.join(", ");
 const getAbstractId = (item: CollectionEntry<"workingPapers">, index: number) =>
   `wp-abstract-${`${item.id}-${index}`.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
 ---
@@ -49,9 +52,9 @@ const getAbstractId = (item: CollectionEntry<"workingPapers">, index: number) =>
             <li class="pub-item">
               <p class="pub-title">{item.data.title}</p>
               <p class="pub-meta">
-                {uiLang === "zh" ? (
+                {item.data.lang === "zh" ? (
                   <>
-                    {formatAuthors(item.data.authors)}
+                    {formatAuthors(item.data.authors, item.data.lang)}
                     {"，"}
                     {item.data.year}
                     {"，"}
@@ -59,7 +62,7 @@ const getAbstractId = (item: CollectionEntry<"workingPapers">, index: number) =>
                   </>
                 ) : (
                   <>
-                    {formatAuthors(item.data.authors)}. {item.data.year}. {item.data.status}.
+                    {formatAuthors(item.data.authors, item.data.lang)}. {item.data.year}. {item.data.status}.
                   </>
                 )}
               </p>
