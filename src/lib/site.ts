@@ -52,18 +52,18 @@ const navLabels: Record<SiteLang, Record<NavItem["key"], string>> = {
 const profiles: Record<SiteLang, ProfileContent> = {
   en: {
     name: "Ziyao Zhang",
-    title: "Professor (tenure-track)",
+    title: "Professor (tenure-track), Ph.D. Supervisor",
     affiliation: "School of Public Finance and Taxation, Zhongnan University of Economics and Law",
     location: "Wuhan, Hubei, China",
-    email: "zhangziyao_econ@163.com",
+    email: "ziyao.zhang@zuel.edu.cn",
     links: [{ label: "Affiliation Web", href: "https://csxy.zuel.edu.cn/2022/0826/c7501a304283/page.htm" }]
   },
   zh: {
     name: "\u5f20\u5b50\u5c27",
-    title: "\u6559\u6388\uff08\u51c6\u8058\uff09",
+    title: "\u6559\u6388\uff08\u8058\u4efb\u5236\uff09\u3001\u535a\u58eb\u751f\u5bfc\u5e08",
     affiliation: "\u4e2d\u5357\u8d22\u7ecf\u653f\u6cd5\u5927\u5b66\u8d22\u653f\u7a0e\u52a1\u5b66\u9662",
     location: "\u6e56\u5317\u6b66\u6c49",
-    email: "zhangziyao_econ@163.com",
+    email: "ziyao.zhang@zuel.edu.cn",
     links: [{ label: "\u5b66\u6821\u4e3b\u9875", href: "https://csxy.zuel.edu.cn/2022/0826/c7501a304283/page.htm" }]
   }
 };

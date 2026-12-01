@@ -18,6 +18,7 @@ const publications = defineCollection({
     journal: z.string(),
     issue: z.string(),
     year: z.number().int(),
+    award: z.string().optional(),
     abstract: z.string().optional(),
     lang: z.enum(["en", "zh"]),
     links: z
